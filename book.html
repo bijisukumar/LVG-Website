@@ -262,6 +262,7 @@ img{max-width:100%}
 .avail-banner{display:none;margin:-2px 0 18px;padding:13px 16px;border-radius:10px;font-size:.87rem;line-height:1.6;border:1.5px solid var(--border);background:#FAFAF9;color:var(--mid)}
 .avail-banner.show{display:block}
 .avail-banner.wait{color:var(--muted)}
+.avail-banner.ask{background:#F5F5F4;border-color:#E7E5E4;color:#57534E}
 .avail-banner.ok{background:#D1FAE5;border-color:#A7F3D0;color:#065F46}
 .avail-banner.no{background:#FEF3C7;border-color:#FDE68A;color:#92400E}
 .alt-box{display:none;margin:0 0 18px;padding:16px 18px;border-radius:10px;border:1.5px solid var(--orange-bd);background:var(--orange-lt)}
@@ -339,16 +340,46 @@ img{max-width:100%}
             <input type="tel" id="whatsapp" name="whatsapp" placeholder="+91 98765 43210" required autocomplete="tel">
           </div>
           <div class="form-group">
-            <label for="guestCount">Number of Guests *</label>
-            <select id="guestCount" name="guests" required>
-              <option value="">Select guests</option>
-              <option value="1-2">1–2 guests</option>
-              <option value="3-4">3–4 guests</option>
-              <option value="5-6">5–6 guests</option>
-              <option value="7-8">7–8 guests</option>
-              <option value="9-10">9–10 guests</option>
-              <option value="11-12">11–12 guests</option>
+            <label for="adults">Adults *</label>
+            <select id="adults" name="adults" required>
+              <option value="">How many adults?</option>
+              <option value="1">1 adult</option>
+              <option value="2" selected>2 adults</option>
+              <option value="3">3 adults</option>
+              <option value="4">4 adults</option>
+              <option value="5">5 adults</option>
+              <option value="6">6 adults</option>
+              <option value="7">7 adults</option>
+              <option value="8">8 adults</option>
+              <option value="9">9 adults</option>
+              <option value="10">10 adults</option>
+              <option value="11">11 adults</option>
+              <option value="12">12 adults</option>
             </select>
+          </div>
+        </div>
+
+        <!-- Children, and the field no real visitor can see.
+             The guest count used to be a range — "5–6 guests" — which reads fine but
+             cannot be priced, so the request could never be quoted automatically. -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="children">Children <span style="font-weight:400;text-transform:none;letter-spacing:0">(under 12)</span></label>
+            <select id="children" name="children">
+              <option value="0" selected>None</option>
+              <option value="1">1 child</option>
+              <option value="2">2 children</option>
+              <option value="3">3 children</option>
+              <option value="4">4 children</option>
+              <option value="5">5 children</option>
+              <option value="6">6 children</option>
+              <option value="7">7 children</option>
+              <option value="8">8 children</option>
+            </select>
+          </div>
+          <div style="position:absolute;left:-9999px" aria-hidden="true">
+            <label for="botField">Website</label>
+            <input type="text" id="botField" name="website" tabindex="-1" autocomplete="off">
           </div>
         </div>
 
@@ -368,6 +399,11 @@ img{max-width:100%}
              anything else, and answered in place. -->
         <div class="avail-banner" id="availBanner" aria-live="polite"></div>
         <div class="alt-box" id="altBox"></div>
+
+        <p style="font-size:.78rem;color:var(--muted);margin:-6px 0 20px;line-height:1.6">
+          We keep your name, number and email so we can come back to you about these dates.
+          We never pass them on to anyone.
+        </p>
 
         <!-- Purpose -->
         <div class="form-group">
@@ -512,13 +548,34 @@ img{max-width:100%}
       lastAvail = null;
     }
 
+    // Enough of a name, number and email to be worth writing to. Checked here rather than
+    // trusted, so a half-typed address is not stored as a contact.
+    function contactReady(){
+      var name  = $id('guestName').value.trim();
+      var phone = $id('whatsapp').value.replace(/\D/g, '');
+      var email = $id('guestEmail').value.trim();
+      return name.length >= 2 && phone.length >= 10 && phone.length <= 15 &&
+             /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
     // Two date pickers make several changes on the way to one window, so the check waits
     // a moment for the guest to finish rather than firing on each keystroke.
+    //
+    // The answer is held back until there is a name, a number and an email. A guest who
+    // learns the dates are taken and leaves is someone we can still write to - about these
+    // dates next year, or about the ones that are open now - and nothing else on the page
+    // gives us that. They are told plainly why they are being asked.
     function scheduleAvailCheck(){
       clearAvail();
       if (availTimer) clearTimeout(availTimer);
       var ci = $id('checkin').value, co = $id('checkout').value;
       if (!ci || !co || co <= ci) { ++availSeq; return; }
+      if (!contactReady()) {
+        ++availSeq;
+        availBanner('ask', 'Fill in your <strong>name, WhatsApp number and email</strong> above and we will ' +
+          'tell you straight away whether these dates are free.');
+        return;
+      }
       availTimer = setTimeout(checkAvailability, 250);
     }
 
@@ -529,7 +586,14 @@ img{max-width:100%}
       fetch(API_BASE + '/getPublicAvailability', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ visitorId: visitorId(), checkIn: ci, checkOut: co })
+        body: JSON.stringify({
+          visitorId: visitorId(), checkIn: ci, checkOut: co,
+          // Written down with the window asked for, so the dates people keep wanting come
+          // with someone to tell when they open up.
+          guestName: $id('guestName').value.trim(),
+          phone: $id('whatsapp').value.trim(),
+          email: $id('guestEmail').value.trim()
+        })
       })
         .then(function(r){ return r.json(); })
         .then(function(d){
@@ -597,92 +661,132 @@ img{max-width:100%}
 
     $id('checkin').addEventListener('change', scheduleAvailCheck);
     $id('checkout').addEventListener('change', scheduleAvailCheck);
+    // The dates are often picked first and the details filled in after, so finishing any of
+    // the three asks the question that was waiting. 'change' not 'input': mid-typing, an
+    // address is briefly invalid and the banner must not flicker between asking and answering.
+    ['guestName', 'whatsapp', 'guestEmail'].forEach(function(id){
+      $id(id).addEventListener('change', scheduleAvailCheck);
+    });
 
-    document.getElementById('bookForm').addEventListener('submit', function(e){
+    // ── SENDING THE REQUEST ────────────────────────────────────────────
+    // Posted to the booking system, which makes a real enquiry, tells the owner with the
+    // guest's details and a reply button, and emails the guest a copy with the villa's
+    // photographs in it.
+    //
+    // This page used to open WhatsApp and the guest's own mail app and call that sent. It
+    // was not sent: the guest still had to press send in whichever window opened, and every
+    // one who closed the tab instead was a request nobody ever saw. WhatsApp is now the
+    // fallback for when the post fails — so a request is still never lost — and not the
+    // mechanism.
+    var submitBtnHtml = $id('submitBtn').innerHTML;
+
+    // The same request, prefilled, for the guest to send by hand if the post fails.
+    function waHandoff(f){
+      return 'https://wa.me/918547141401?text=' + encodeURIComponent(
+        '🏡 *New Booking Request — Dwarka Villa*\n\n' +
+        '👤 *Name:* ' + f.name + '\n' +
+        '📧 *Email:* ' + f.email + '\n' +
+        '📱 *WhatsApp:* ' + f.phone + '\n' +
+        '👨‍👩‍👧 *Guests:* ' + f.adults + ' adults' +
+          (f.children ? ', ' + f.children + ' children' : '') + '\n' +
+        '📅 *Check-in:* ' + f.checkin + '\n' +
+        '📅 *Check-out:* ' + f.checkout + ' (' + nightsWord(f.nights) + ')\n' +
+        (f.purpose  ? '🙏 *Purpose:* ' + f.purpose + '\n' : '') +
+        (f.requests ? '💬 *Requests:* ' + f.requests + '\n' : '') +
+        (f.src      ? '📣 *Source:* ' + f.src + '\n' : '') +
+        '\n_Sent from luxuryvillasofguruvayur.com/book_'
+      );
+    }
+
+    $id('bookForm').addEventListener('submit', function(e){
       e.preventDefault();
-      var btn    = document.getElementById('submitBtn');
-      var status = document.getElementById('formStatus');
+      var btn    = $id('submitBtn');
+      var status = $id('formStatus');
 
-      var name     = document.getElementById('guestName').value.trim();
-      var email    = document.getElementById('guestEmail').value.trim();
-      var phone    = document.getElementById('whatsapp').value.trim();
-      var guests   = document.getElementById('guestCount').value;
-      var checkin  = document.getElementById('checkin').value;
-      var checkout = document.getElementById('checkout').value;
+      var f = {
+        name:     $id('guestName').value.trim(),
+        email:    $id('guestEmail').value.trim(),
+        phone:    $id('whatsapp').value.trim(),
+        adults:   parseInt($id('adults').value, 10) || 0,
+        children: parseInt($id('children').value, 10) || 0,
+        checkin:  $id('checkin').value,
+        checkout: $id('checkout').value,
+        purpose:  $id('purpose').value,
+        requests: $id('requests').value.trim(),
+        src:      $id('utmSource').value
+      };
 
-      if(!name || !email || !phone || !guests || !checkin || !checkout){
+      if (!f.name || !f.email || !f.phone || !f.adults || !f.checkin || !f.checkout) {
         status.className = 'form-status error';
         status.textContent = 'Please fill in all the required fields.';
         return;
       }
-      if(checkout <= checkin){
+      if (f.checkout <= f.checkin) {
         status.className = 'form-status error';
         status.textContent = 'Check-out has to be after check-in.';
         return;
       }
+      f.nights = Math.round((new Date(f.checkout) - new Date(f.checkin)) / 86400000);
+
+      // The booking system keeps one free-text message, so everything this page asks for that
+      // has no column of its own goes in there rather than being quietly dropped.
+      var message = [
+        f.purpose  ? 'Purpose of visit: ' + f.purpose : '',
+        f.requests,
+        f.src      ? 'Came to us from: ' + f.src : ''
+      ].filter(Boolean).join('\n\n');
 
       btn.disabled = true;
       btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Sending…';
+      status.className = 'form-status';
+      status.textContent = '';
 
-      var purpose  = document.getElementById('purpose').value;
-      var requests = document.getElementById('requests').value.trim();
-      var src_val  = document.getElementById('utmSource').value;
-      var nights = Math.round((new Date(checkout) - new Date(checkin)) / 86400000);
-
-      // Whether the villa was free is the first thing worth knowing about a request,
-      // and the guest has already been told - so say which answer they sent it against.
-      // Only when it is the window actually in the boxes.
-      var availNote = '';
-      if (lastAvail && lastAvail.checkIn === checkin && lastAvail.checkOut === checkout) {
-        availNote = lastAvail.available
-          ? '✅ Dates were FREE when they asked'
-          : '⚠️ Dates are TAKEN — sent anyway' +
-            ((lastAvail.takenNights || []).length ? ' (booked: ' + lastAvail.takenNights.join(', ') + ')' : '');
-      }
-
-      var waMsg = encodeURIComponent(
-        '🏡 *New Booking Request — Dwarka Villa*\n\n' +
-        (availNote ? availNote + '\n\n' : '') +
-        '👤 *Name:* ' + name + '\n' +
-        '📧 *Email:* ' + email + '\n' +
-        '📱 *WhatsApp:* ' + phone + '\n' +
-        '👨‍👩‍👧 *Guests:* ' + guests + '\n' +
-        '📅 *Check-in:* ' + checkin + '\n' +
-        '📅 *Check-out:* ' + checkout + ' (' + nights + ' night' + (nights!==1?'s':'') + ')\n' +
-        (purpose ? '🙏 *Purpose:* ' + purpose + '\n' : '') +
-        (requests ? '💬 *Requests:* ' + requests + '\n' : '') +
-        (src_val ? '📣 *Source:* ' + src_val + '\n' : '') +
-        '\n_Sent from luxuryvillasofguruvayur.com/book.html_'
-      );
-
-      var emailSubject = encodeURIComponent('Booking request — ' + name + ' | ' + checkin + ' to ' + checkout);
-      var emailBody = encodeURIComponent(
-        'New booking request from the website\n\n' +
-        (availNote ? availNote + '\n\n' : '') +
-        'Name: ' + name + '\n' +
-        'Email: ' + email + '\n' +
-        'WhatsApp: ' + phone + '\n' +
-        'Guests: ' + guests + '\n' +
-        'Check-in: ' + checkin + '\n' +
-        'Check-out: ' + checkout + ' (' + nights + ' night' + (nights !== 1 ? 's' : '') + ')\n' +
-        (purpose ? 'Purpose of visit: ' + purpose + '\n' : '') +
-        (requests ? 'Additional requests: ' + requests + '\n' : '') +
-        (src_val ? 'Source: ' + src_val + '\n' : '') +
-        '\nSent from luxuryvillasofguruvayur.com/book.html'
-      );
-
-      window.open('https://wa.me/918547141401?text=' + waMsg, '_blank');
-
-      setTimeout(function(){
-        window.location.href = 'mailto:kerala.luxuryvillas@gmail.com?subject=' + emailSubject + '&body=' + emailBody;
-      }, 800);
-
-      setTimeout(function(){
-        status.className = 'form-status success';
-        status.textContent = '✓ Almost there — WhatsApp and your email app have opened with your request filled in. Please press send in whichever one opened, and we will reply within a few hours.';
-        btn.disabled = false;
-        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Request ready — press send';
-      }, 1200);
+      fetch(API_BASE + '/submitQuoteRequest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: 'book',
+          visitorId: visitorId(),
+          guestName: f.name, phone: f.phone, email: f.email, message: message,
+          website: $id('botField').value,
+          checkIn: f.checkin, checkOut: f.checkout,
+          adults: f.adults, children: f.children, infants: 0
+        })
+      })
+        .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; },
+                                               function(){ return { ok: false, d: null }; }); })
+        .then(function(res){
+          if (!res.ok || !res.d || res.d.success === false) {
+            throw new Error((res.d && res.d.error) || 'We could not send your request just now.');
+          }
+          var r = res.d.data || {};
+          var span = (r.checkIn && r.checkOut) ? dm(r.checkIn) + ' to ' + dm(r.checkOut)
+                                               : dm(f.checkin) + ' to ' + dm(f.checkout);
+          status.className = 'form-status success';
+          status.innerHTML =
+            '<strong>Thank you, ' + esc(f.name.split(' ')[0]) + ' — ' +
+              (r.repeat ? 'we already have this request.' : 'your request is with us.') + '</strong><br>' +
+            'It is for <strong>' + esc(span) + '</strong>, and we have emailed a copy to ' +
+              esc(f.email) + '. ' +
+            (r.available === false
+              ? 'Some of those nights are already booked, so we will come back to you with the closest dates we can offer.'
+              : 'We will confirm your price, usually the same day.') +
+            (r.reference && r.reference !== 'RECEIVED'
+              ? '<br><span style="opacity:.75">Your reference: ' + esc(r.reference) + '</span>' : '');
+          btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Request sent';
+          status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        })
+        .catch(function(err){
+          // Never a dead end. The same request, prefilled, one tap away.
+          status.className = 'form-status error';
+          status.innerHTML = esc(err.message || 'We could not send your request just now.') +
+            ' Please <a href="' + waHandoff(f) + '" target="_blank" rel="noopener" ' +
+            'style="color:inherit;text-decoration:underline"><strong>send it to us on WhatsApp</strong></a>' +
+            ' — it opens with everything already filled in.';
+          btn.disabled = false;
+          btn.innerHTML = submitBtnHtml;
+          status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
     });
   })();
   </script>

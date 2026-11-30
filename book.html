@@ -72,7 +72,205 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
-  <style>*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;font-weight:400;background:#F5F4F0;color:#1C1917;overflow-x:hidden;-webkit-font-smoothing:antialiased}img{display:block;max-width:100%}a{text-decoration:none;color:inherit}:root{--orange:#D97706;--orange2:#B45309;--orange-lt:#FEF3C7;--orange-bd:#FDE68A;--stone-bg:#F5F4F0;--card:#FFFFFF;--dark:#1A1A1A;--text:#1C1917;--mid:#44403C;--muted:#78716C;--light:#A8A29E;--border:#E7E5E4;--sh:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);--sh-h:0 4px 12px rgba(0,0,0,.1),0 16px 36px rgba(0,0,0,.09);--r:12px}.container{max-width:1100px;margin:0 auto;padding:0 48px}.section{padding:80px 0}.section-sm{padding:48px 0}.label{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:10px}.h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;color:var(--text);line-height:1.2;margin-bottom:12px}.h2 em{font-style:italic;color:var(--orange)}.body-text{font-size:.94rem;line-height:1.8;color:var(--muted)}.center{text-align:center}.center .body-text{margin:0 auto;max-width:560px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:9999px;font-size:.87rem;font-weight:600;cursor:pointer;transition:all .22s;border:none;font-family:'Inter',sans-serif}.btn-orange{background:var(--orange);color:#fff}.btn-orange:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(217,119,6,.3)}.btn-white-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}.btn-white-outline:hover{background:rgba(255,255,255,.12);border-color:#fff}.btn-outline{background:transparent;color:var(--orange);border:1.5px solid var(--orange)}.btn-outline:hover{background:var(--orange-lt)}.btn-wa{background:#25D366;color:#fff}padding:9px 24px!important;font-size:.95rem!important;font-weight:600!important}.nav-book:hover{background:var(--orange2)!important;transform:translateY(-1px)!important}.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}.hamburger span{display:block;width:22px;height:1.5px;background:#fff;transition:.3s}nav.solid .hamburger span{background:#fff}.mob-menu{display:none;position:fixed;inset:0;background:#fff;z-index:800;flex-direction:column;padding:88px 32px 32px;gap:4px}.mob-menu.open{display:flex}.mob-menu a{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--text);padding:14px 0;border-bottom:1px solid var(--border)}.mob-close{position:absolute;top:20px;right:24px;font-size:1.6rem;background:none;border:none;cursor:pointer;color:var(--muted)}.hero{height:100vh;min-height:680px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}.hero-bg{position:absolute;inset:0;overflow:hidden}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 28%;transform:scale(1.04);animation:hZ 24s ease-in-out infinite alternate}@keyframes hZ{from{transform:scale(1.04)}to{transform:scale(1.0) translateY(-18px)}}.hero-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.24) 0%,rgba(0,0,0,.04) 34%,rgba(0,0,0,.52) 70%,rgba(0,0,0,.82) 100%)}.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;display:flex;flex-direction:column;align-items:center;animation:fadeUp .9s ease .2s both}@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:9999px;padding:7px 16px;font-size:.78rem;color:#fff;margin-bottom:20px;font-weight:500}.hero-badge-stars{color:#FBBF24;letter-spacing:1px}.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.8rem,9vw,7.5rem);font-style:italic;font-weight:400;color:#fff;line-height:.95;text-shadow:0 2px 30px rgba(0,0,0,.3);margin-bottom:8px}.hero-sub1{font-size:clamp(1rem,2vw,1.3rem);color:rgba(255,255,255,.82);font-weight:400;margin-bottom:5px}.hero-loc{font-size:.78rem;color:rgba(255,255,255,.58);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:4px}.hero-desc{font-size:.9rem;color:rgba(255,255,255,.62);max-width:430px;line-height:1.72;margin-bottom:30px}.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.hero-statsbar{position:absolute;bottom:0;left:0;right:0;z-index:3;background:rgba(0,0,0,.48);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);display:flex}.hstat{flex:1;padding:17px 10px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}.hstat:last-child{border-right:none}.hstat-val{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;display:block;margin-bottom:2px}.hstat-lbl{font-size:.56rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.48);display:block}.page-hero{background:var(--dark);padding:96px 0 52px;margin-top:0}.page-hero .container{text-align:center}.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:400;color:#fff;line-height:1}.page-hero h1 em{font-style:italic;color:var(--orange)}.page-hero .desc{font-size:.95rem;color:rgba(255,255,255,.58);margin-top:12px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}.attr-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:all .25s;display:flex;flex-direction:column}.attr-card:hover{box-shadow:var(--sh-h);transform:translateY(-4px)}.attr-img{height:196px;overflow:hidden}.attr-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s}.attr-card:hover .attr-img img{transform:scale(1.06)}.attr-body{padding:18px 20px;flex:1;display:flex;flex-direction:column}.attr-drive{font-size:.71rem;font-weight:600;color:var(--orange);display:flex;align-items:center;gap:5px;margin-bottom:5px}.attr-name{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:600;color:var(--text);margin-bottom:7px;line-height:1.2}.attr-desc{font-size:.83rem;color:var(--muted);line-height:1.68;flex:1;margin-bottom:12px}.attr-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.attr-tag{font-size:.69rem;font-weight:500;background:var(--stone-bg);color:var(--mid);padding:4px 10px;border-radius:9999px;border:1px solid var(--border)}.cat-section{margin-bottom:52px}.cat-section:last-child{margin-bottom:0}.cat-title{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:400;color:var(--text);margin-bottom:18px;padding-bottom:12px;border-bottom:1.5px solid var(--border)}.cat-grid{display:grid;gap:18px}.cat-3{grid-template-columns:repeat(3,1fr)}.cat-2{grid-template-columns:repeat(2,1fr)}.spec-bar{display:flex;gap:0;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin:28px 0}.spec-item{flex:1;padding:20px 14px;text-align:center;border-right:1px solid var(--border)}.spec-item:last-child{border-right:none}.spec-icon{font-size:1.4rem;margin-bottom:8px;display:block}.spec-val{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600;color:var(--text);display:block}.spec-lbl{font-size:.63rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px;display:block}.spec-sub{font-size:.7rem;color:var(--light);margin-top:2px;display:block}.feat-card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--sh);transition:all .25s}.feat-card:hover{box-shadow:var(--sh-h);transform:translateY(-3px)}.feat-icon{font-size:1.6rem;margin-bottom:10px}.feat-name{font-weight:700;font-size:.94rem;color:var(--text);margin-bottom:5px}.feat-desc{font-size:.82rem;color:var(--muted);line-height:1.65}.amenity-chip{display:flex;align-items:center;gap:9px;background:var(--card);border-radius:8px;padding:10px 14px;font-size:.84rem;font-weight:500;color:var(--mid);box-shadow:var(--sh)}.amenity-chip-icon{font-size:.95rem;width:24px;text-align:center;flex-shrink:0}.room-card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:all .25s}.room-card:hover{box-shadow:var(--sh-h)}.room-img{height:185px;overflow:hidden}.room-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.room-card:hover .room-img img{transform:scale(1.05)}.room-body{padding:14px 16px}.room-name{font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:4px}.room-desc{font-size:.8rem;color:var(--muted);line-height:1.58}.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.about-img-wrap{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-h)}.about-img-wrap img{width:100%;height:440px;object-fit:cover}.about-badge{position:absolute;bottom:18px;left:18px;background:#fff;border-radius:10px;padding:12px 16px;box-shadow:var(--sh-h);display:flex;align-items:center;gap:10px}.about-badge-icon{width:34px;height:34px;background:var(--orange-lt);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem}.about-badge-text{font-size:.82rem;font-weight:700;color:var(--text);line-height:1.2}.about-badge-sub{font-size:.7rem;color:var(--muted)}.check-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:18px}.check-list li{display:flex;align-items:flex-start;gap:9px;font-size:.88rem;color:var(--mid)}.check-list li::before{content:'✓';color:var(--orange);font-weight:700;flex-shrink:0;margin-top:1px}.testi{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}.testi-stars{color:#FBBF24;font-size:.75rem;letter-spacing:2px;margin-bottom:12px}.testi-body{font-family:'Playfair Display',serif;font-size:.96rem;font-style:italic;color:var(--mid);line-height:1.75;margin-bottom:16px}.testi-name{font-size:.8rem;font-weight:700;color:var(--text)}.testi-loc{font-size:.72rem;color:var(--light)}.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px}.cm-card{background:var(--card);border-radius:var(--r);padding:28px 20px;box-shadow:var(--sh);text-align:center;transition:all .25s}.cm-card:hover{box-shadow:var(--sh-h);transform:translateY(-3px)}.cm-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 14px}.cm-icon.ph{background:#FEF3C7}.cm-icon.wa{background:#D1FAE5}.cm-icon.em{background:#DBEAFE}.cm-title{font-weight:700;font-size:.94rem;color:var(--text);margin-bottom:6px}.cm-main{font-size:.9rem;color:var(--orange);font-weight:600}.cm-sub{font-size:.8rem;color:var(--muted);margin-top:3px}.loc-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;align-items:start}.loc-card{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}.loc-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:var(--orange);margin-bottom:18px}.loc-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}.loc-item:last-child{border-bottom:none}.loc-icon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;margin-top:1px}.loc-icon.a{background:#FEF3C7}.loc-icon.t{background:#D1FAE5}.loc-icon.r{background:#DBEAFE}.loc-lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--light);margin-bottom:3px}.loc-val{font-size:.86rem;color:var(--mid);line-height:1.55}.map-card{border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}.map-card iframe{width:100%;height:360px;border:none;display:block}.faq-item{background:var(--card);border-radius:var(--r);padding:18px 22px;box-shadow:var(--sh);margin-bottom:10px;cursor:pointer;transition:box-shadow .2s}.faq-item:hover{box-shadow:var(--sh-h)}.faq-q{font-weight:600;font-size:.93rem;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:12px}.faq-q::after{content:'＋';font-size:.95rem;color:var(--orange);flex-shrink:0;font-weight:400}.faq-a{font-size:.86rem;color:var(--muted);line-height:1.7;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}.svc-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:all .25s}.svc-card:hover{box-shadow:var(--sh-h);transform:translateY(-4px)}.svc-img{height:180px;overflow:hidden}.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s}.svc-card:hover .svc-img img{transform:scale(1.06)}.svc-body{padding:18px 20px}.svc-name{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:600;color:var(--text);margin-bottom:6px}.svc-desc{font-size:.83rem;color:var(--muted);line-height:1.68;margin-bottom:12px}.svc-tags{display:flex;flex-wrap:wrap;gap:6px}.svc-tag{font-size:.69rem;font-weight:500;background:var(--orange-lt);color:var(--orange2);padding:4px 10px;border-radius:9999px}.cta-dark{background:var(--dark);padding:52px 0;text-align:center}.cta-dark h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:400;color:#fff;margin-bottom:8px}.cta-dark h2 em{font-style:italic;color:var(--orange)}.cta-dark p{font-size:.93rem;color:rgba(255,255,255,.58);margin-bottom:22px}footer{background:#1A1A1A;color:rgba(255,255,255,.55);padding:56px 0 26px}.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.08);max-width:1100px;margin:0 auto;padding-left:48px;padding-right:48px}.ft-brand{font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;color:var(--orange);margin-bottom:10px}.ft-desc{font-size:.8rem;color:rgba(255,255,255,.38);line-height:1.75;max-width:220px}.ft-rating{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.5)}.ft-rating-stars{color:#FBBF24;letter-spacing:1px}.ft-col h4{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px}.ft-col a{display:block;font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:9px;transition:color .2s}.ft-col a:hover{color:rgba(255,255,255,.85)}.ft-col .wa{color:#4ADE80}.ft-bot{max-width:1100px;margin:24px auto 0;padding:0 48px;display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:rgba(255,255,255,.2)}.float-wa{position:fixed;bottom:26px;right:26px;z-index:700;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:1.45rem;box-shadow:0 4px 18px rgba(37,211,102,.4);animation:waP 3s ease-in-out infinite;transition:transform .2s}.float-wa:hover{transform:scale(1.1)}@keyframes waP{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.4)}50%{box-shadow:0 4px 32px rgba(37,211,102,.68),0 0 0 6px rgba(37,211,102,.1)}}.fade-in{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}.fade-in.visible{opacity:1;transform:none}@media(max-width:960px){the container{padding:0 20px}.section{padding:52px 0}nav{padding:0 20px}.nav-links,.nav-book{display:none!important}.hamburger{display:flex}.hero-statsbar{display:none}.about-wrap{grid-template-columns:1fr}.cat-3,.cat-2{grid-template-columns:1fr 1fr}.ft-grid{grid-template-columns:1fr 1fr;gap:28px;padding-left:20px;padding-right:20px}.ft-bot{flex-direction:column;gap:6px;text-align:center;padding:0 20px}.loc-grid{grid-template-columns:1fr}.contact-cards{grid-template-columns:1fr}}@media(max-width:640px){.hero-title{font-size:clamp(2.8rem,12vw,4rem)}.cat-3,.cat-2{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr}.spec-bar{flex-wrap:wrap}.spec-item{min-width:50%;border-bottom:1px solid var(--border)}}.scroll-row { -webkit-overflow-scrolling: touch; }@media (max-width: 960px) {..container { padding: 0 16px !important; }nav { padding: 0 16px !important; }.section { padding: 44px 0 !important; }.hero-statsbar { flex-wrap: wrap !important; }.hstat { min-width: 50% !important; border-bottom: 1px solid rgba(255,255,255,.1) !important; }.hstat:last-child { border-bottom: none !important; }.about-wrap { grid-template-columns: 1fr !important; }.spec-bar { flex-wrap: wrap !important; }.spec-item { min-width: 50% !important; border-bottom: 1px solid var(--border) !important; }.ft-grid { grid-template-columns: 1fr 1fr !important; padding-left: 16px !important; padding-right: 16px !important; }.loc-grid { grid-template-columns: 1fr !important; }.contact-cards { grid-template-columns: 1fr !important; }}@media (max-width: 640px) {.hero-title { font-size: clamp(3rem, 13vw, 5rem) !important; }.hero-sub1 { font-size: clamp(.95rem, 4vw, 1.2rem) !important; }.hero-btns { flex-direction: column; align-items: center; }.hero-btns .btn { width: 100%; max-width: 270px; justify-content: center; }.ft-grid { grid-template-columns: 1fr !important; }.cat-3, .cat-2 { grid-template-columns: 1fr !important; }h1 { font-size: clamp(1.8rem, 8vw, 2.6rem) !important; }.about-img-wrap img { height: 240px !important; }.testi { margin-bottom: 12px; }}.btn { min-height: 44px; min-width: 44px; }nav a, .nav-book { min-height: 44px; display: inline-flex; align-items: center; }.hamburger { padding: 10px !important; }html, body { overflow-x: hidden; }img { max-width: 100%; }.book-hero{min-height:40vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:100px 20px 48px;}.book-hero-bg{position:absolute;inset:0;overflow:hidden}.book-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%}.book-hero-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.72) 100%)}.book-hero-content{position:relative;z-index:2}.book-hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-style:italic;color:#D4A017;font-weight:400;line-height:1.1;margin-bottom:12px}.book-hero-content p{font-size:1rem;color:rgba(255,255,255,.82);max-width:520px;margin:0 auto;line-height:1.7}.book-wrap{max-width:720px;margin:-32px auto 0;position:relative;z-index:10;padding:0 20px 60px}.book-card{background:#fff;border-radius:16px;box-shadow:0 8px 48px rgba(0,0,0,.14);padding:40px 44px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}.form-group label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Inter',sans-serif;font-size:.9rem;color:var(--text);background:#fff;transition:border-color .2s,box-shadow .2s;outline:none;}.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(217,119,6,.12)}.form-group textarea{resize:vertical;min-height:90px}.form-group select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2378716c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}.src-badge{display:none;align-items:center;gap:8px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;padding:10px 14px;margin-bottom:20px;font-size:.82rem;color:#92400E;font-weight:500}.src-badge.show{display:flex}.src-badge svg{flex-shrink:0}.book-submit{width:100%;padding:15px;background:var(--orange);color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .22s;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px}.book-submit:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(217,119,6,.35)}.book-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}.wa-alt{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:.85rem;color:var(--muted)}.wa-alt a{color:#25D366;font-weight:600;text-decoration:none}.wa-alt a:hover{text-decoration:underline}.form-status{padding:14px 18px;border-radius:8px;font-size:.88rem;font-weight:500;text-align:center;display:none;margin-top:16px}.form-status.success{background:#D1FAE5;color:#065F46;border:1px solid #A7F3D0;display:block}.form-status.error{background:#FEE2E2;color:#991B1B;border:1px solid #FECACA;display:block}.trust-row{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:32px}.trust-item{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;color:var(--muted);font-weight:500}.trust-item svg{color:var(--orange)}@media(max-width:640px){the book-card{padding:24px 20px}.form-row{grid-template-columns:1fr}.trust-row{gap:16px}}</style>
+  <style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;font-weight:400;background:#F5F4F0;color:#1C1917;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+:root{
+  --orange:#D97706;
+  --orange2:#B45309;
+  --orange-lt:#FEF3C7;
+  --orange-bd:#FDE68A;
+  --stone-bg:#F5F4F0;
+  --card:#FFFFFF;
+  --dark:#1A1A1A;
+  --text:#1C1917;
+  --mid:#44403C;
+  --muted:#78716C;
+  --light:#A8A29E;
+  --border:#E7E5E4;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);
+  --sh-h:0 4px 12px rgba(0,0,0,.1),0 16px 36px rgba(0,0,0,.09);
+  --r:12px;
+}
+
+.container{max-width:1100px;margin:0 auto;padding:0 48px}
+.section{padding:80px 0}
+.section-sm{padding:48px 0}
+.label{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:10px}
+.h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;color:var(--text);line-height:1.2;margin-bottom:12px}
+.h2 em{font-style:italic;color:var(--orange)}
+.body-text{font-size:.94rem;line-height:1.8;color:var(--muted)}
+.center{text-align:center}
+.center .body-text{margin:0 auto;max-width:560px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:9999px;font-size:.87rem;font-weight:600;cursor:pointer;transition:all .22s;border:none;font-family:'Inter',sans-serif}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-orange:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(217,119,6,.3)}
+.btn-white-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn-white-outline:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.btn-outline{background:transparent;color:var(--orange);border:1.5px solid var(--orange)}
+.btn-outline:hover{background:var(--orange-lt)}
+.btn-wa{background:#25D366;color:#fff}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:900;height:68px;display:flex;align-items:center;padding:0 48px;transition:all .35s}
+nav.solid{background:rgba(26,25,23,.96);border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);box-shadow:0 2px 16px rgba(0,0,0,.2)}
+.nav-logo{display:flex;flex-direction:column;gap:1px;flex-shrink:0}
+.nav-logo-name{font-family:'Playfair Display',serif;font-size:1.7rem;font-style:italic;font-weight:400;color:#fff;transition:color .35s;line-height:1}
+nav.solid .nav-logo-name{color:#fff}
+.nav-logo-sub{font-size:.55rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.58);transition:color .35s;font-weight:500}
+nav.solid .nav-logo-sub{color:rgba(255,255,255,.55)}
+.nav-links{display:flex;gap:2px;list-style:none;margin:0 auto}
+.nav-links a{font-size:1rem;font-weight:500;padding:8px 16px;border-radius:9999px;color:rgba(255,255,255,.82);transition:all .2s}
+nav.solid .nav-links a{color:rgba(255,255,255,.82)}
+.nav-links a:hover{background:rgba(255,255,255,.14);color:#fff}
+nav.solid .nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav-links a.active{color:#fff}
+nav.solid .nav-links a.active{color:#fff;background:rgba(255,255,255,.14);font-weight:700}
+.nav-book{background:var(--orange)!important;color:#fff!important;border-radius:9999px!important;padding:9px 24px!important;font-size:.95rem!important;font-weight:600!important}
+.nav-book:hover{background:var(--orange2)!important;transform:translateY(-1px)!important}
+
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:#fff;transition:.3s}
+nav.solid .hamburger span{background:#fff}
+
+.mob-menu{display:none;position:fixed;inset:0;background:#fff;z-index:800;flex-direction:column;padding:88px 32px 32px;gap:4px}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--text);padding:14px 0;border-bottom:1px solid var(--border)}
+.mob-close{position:absolute;top:20px;right:24px;font-size:1.6rem;background:none;border:none;cursor:pointer;color:var(--muted)}
+
+.page-hero{background:var(--dark);padding:96px 0 52px;margin-top:0}
+.page-hero .container{text-align:center}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:400;color:#fff;line-height:1}
+.page-hero h1 em{font-style:italic;color:var(--orange)}
+.page-hero .desc{font-size:.95rem;color:rgba(255,255,255,.58);margin-top:12px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+
+.attr-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;transition:all .25s;display:flex;flex-direction:column}
+.attr-card:hover{box-shadow:var(--sh-h);transform:translateY(-4px)}
+.attr-img{height:196px;overflow:hidden}
+.attr-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.attr-card:hover .attr-img img{transform:scale(1.06)}
+.attr-body{padding:18px 20px;flex:1;display:flex;flex-direction:column}
+.attr-name{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:600;color:var(--text);margin-bottom:7px;line-height:1.2}
+.attr-desc{font-size:.83rem;color:var(--muted);line-height:1.68;flex:1;margin-bottom:12px}
+.attr-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.attr-tag{font-size:.69rem;font-weight:500;background:var(--stone-bg);color:var(--mid);padding:4px 10px;border-radius:9999px;border:1px solid var(--border)}
+
+.cat-section{margin-bottom:52px}
+.cat-section:last-child{margin-bottom:0}
+.cat-title{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:400;color:var(--text);margin-bottom:18px;padding-bottom:12px;border-bottom:1.5px solid var(--border)}
+.cat-grid{display:grid;gap:18px}
+.cat-2{grid-template-columns:repeat(2,1fr)}
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+footer{background:#1A1A1A;color:rgba(255,255,255,.55);padding:56px 0 26px}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.08);max-width:1100px;margin:0 auto;padding-left:48px;padding-right:48px}
+.ft-brand{font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;color:var(--orange);margin-bottom:10px}
+.ft-desc{font-size:.8rem;color:rgba(255,255,255,.38);line-height:1.75;max-width:220px}
+.ft-rating{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.5)}
+.ft-col h4{font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px}
+.ft-col a{display:block;font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:9px;transition:color .2s}
+.ft-col a:hover{color:rgba(255,255,255,.85)}
+.ft-col .wa{color:#4ADE80}
+.ft-bot{max-width:1100px;margin:24px auto 0;padding:0 48px;display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:rgba(255,255,255,.2)}
+
+.float-wa{position:fixed;bottom:26px;right:26px;z-index:700;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:1.45rem;box-shadow:0 4px 18px rgba(37,211,102,.4);animation:waP 3s ease-in-out infinite;transition:transform .2s}
+.float-wa:hover{transform:scale(1.1)}
+@keyframes waP{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.4)}50%{box-shadow:0 4px 32px rgba(37,211,102,.68),0 0 0 6px rgba(37,211,102,.1)}}
+
+@media(max-width:960px){
+  .container{padding:0 16px!important}
+  nav{padding:0 16px!important}
+  .section{padding:44px 0!important}
+  .nav-links,.nav-book{display:none!important}
+  .hamburger{display:flex}
+  .cat-2{grid-template-columns:1fr!important}
+  .ft-grid{grid-template-columns:1fr 1fr!important;padding-left:16px!important;padding-right:16px!important}
+  .ft-bot{flex-direction:column;gap:6px;text-align:center;padding:0 16px}
+}
+
+@media(max-width:640px){
+  .ft-grid{grid-template-columns:1fr!important}
+  
+  /* Prevent automatic iOS zooming on click */
+  .form-group input, .form-group select, .form-group textarea {
+    font-size:16px!important;
+    padding:14px 12px!important;
+  }
+  
+  /* Full-width interactive touch targets */
+  .book-submit, .btn {
+    width:100%!important;
+    min-height:48px!important;
+    font-size:16px!important;
+    justify-content:center!important;
+  }
+}
+
+.btn{min-height:44px;min-width:44px}
+nav a,.nav-book{min-height:44px;display:inline-flex;align-items:center}
+.hamburger{padding:10px!important}
+html,body{overflow-x:hidden}
+img{max-width:100%}
+/* ── The booking page's own furniture ─────────────────────────────────────────
+   Restored from the last commit: the reformat above expanded the shared site CSS
+   but stopped before this, which left the form unstyled. */
+.book-hero{min-height:40vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:100px 20px 48px;}
+.book-hero-bg{position:absolute;inset:0;overflow:hidden}
+.book-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.book-hero-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.72) 100%)}
+.book-hero-content{position:relative;z-index:2}
+.book-hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-style:italic;color:#D4A017;font-weight:400;line-height:1.1;margin-bottom:12px}
+.book-hero-content p{font-size:1rem;color:rgba(255,255,255,.82);max-width:520px;margin:0 auto;line-height:1.7}
+.book-wrap{max-width:720px;margin:-32px auto 0;position:relative;z-index:10;padding:0 20px 60px}
+.book-card{background:#fff;border-radius:16px;box-shadow:0 8px 48px rgba(0,0,0,.14);padding:40px 44px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.form-group label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Inter',sans-serif;font-size:.9rem;color:var(--text);background:#fff;transition:border-color .2s,box-shadow .2s;outline:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(217,119,6,.12)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-group select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2378716c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.src-badge{display:none;align-items:center;gap:8px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;padding:10px 14px;margin-bottom:20px;font-size:.82rem;color:#92400E;font-weight:500}
+.src-badge.show{display:flex}
+.src-badge svg{flex-shrink:0}
+.book-submit{width:100%;padding:15px;background:var(--orange);color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .22s;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px}
+.book-submit:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(217,119,6,.35)}
+.book-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.wa-alt{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.wa-alt a{color:#25D366;font-weight:600;text-decoration:none}
+.wa-alt a:hover{text-decoration:underline}
+.form-status{padding:14px 18px;border-radius:8px;font-size:.88rem;font-weight:500;text-align:center;display:none;margin-top:16px}
+.form-status.success{background:#D1FAE5;color:#065F46;border:1px solid #A7F3D0;display:block}
+.form-status.error{background:#FEE2E2;color:#991B1B;border:1px solid #FECACA;display:block}
+.trust-row{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:32px}
+.trust-item{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;color:var(--muted);font-weight:500}
+.trust-item svg{color:var(--orange)}
+@media(max-width:640px){
+  .book-card{padding:24px 20px}
+  .form-row{grid-template-columns:1fr}
+  .trust-row{gap:16px}
+}
+
+/* ── The availability answer, given while the guest is still choosing ──────────
+   Amber, not red, when the dates are gone: there are usually open dates either
+   side and this is an offer, not an error. */
+.avail-banner{display:none;margin:-2px 0 18px;padding:13px 16px;border-radius:10px;font-size:.87rem;line-height:1.6;border:1.5px solid var(--border);background:#FAFAF9;color:var(--mid)}
+.avail-banner.show{display:block}
+.avail-banner.wait{color:var(--muted)}
+.avail-banner.ok{background:#D1FAE5;border-color:#A7F3D0;color:#065F46}
+.avail-banner.no{background:#FEF3C7;border-color:#FDE68A;color:#92400E}
+.alt-box{display:none;margin:0 0 18px;padding:16px 18px;border-radius:10px;border:1.5px solid var(--orange-bd);background:var(--orange-lt)}
+.alt-box.show{display:block}
+.alt-title{font-size:.84rem;font-weight:700;color:#92400E;margin-bottom:12px;line-height:1.5}
+.alt-chip{display:inline-block;margin:0 8px 8px 0;padding:9px 16px;border-radius:9999px;border:1.5px solid var(--orange);background:#fff;color:var(--orange2);font-size:.83rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .18s;min-height:40px}
+.alt-chip:hover{background:var(--orange);color:#fff;transform:translateY(-1px)}
+.alt-help{font-size:.79rem;color:#92400E;opacity:.88;line-height:1.6;margin-top:4px}
+</style>
 </head>
 <body>
 
@@ -100,7 +298,7 @@
     <div class="book-hero-veil"></div>
     <div class="book-hero-content">
       <h1>Request to Book</h1>
-      <p>Submit your preferred accommodation dates. Our elite direct concierge help desk will verify estate scheduling parameters and transmit rates within hours.</p>
+      <p>Tell us your dates and we will tell you straight away whether the villa is free — then confirm your price, usually the same day.</p>
     </div>
   </header>
 
@@ -115,7 +313,7 @@
       </div>
 
       <h2 id="formTitle" style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text);margin-bottom:6px;font-weight:400">Your Stay Details</h2>
-      <p style="font-size:.85rem;color:var(--muted);margin-bottom:28px">All fields marked with an asterisk (*) are required to process your private booking allocation query.</p>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:28px">Fields marked * are the ones we need to come back to you.</p>
 
       <form id="bookForm" novalidate>
         <input type="hidden" id="utmSource" name="utm_source" value="">
@@ -165,6 +363,11 @@
             <input type="date" id="checkout" name="checkout" required>
           </div>
         </div>
+
+        <!-- Is it free? Asked the moment both dates are in, before the guest fills in
+             anything else, and answered in place. -->
+        <div class="avail-banner" id="availBanner" aria-live="polite"></div>
+        <div class="alt-box" id="altBox"></div>
 
         <!-- Purpose -->
         <div class="form-group">
@@ -242,16 +445,16 @@
         'wa1':      'WhatsApp Group 1',
         'wa2':      'WhatsApp Group 2',
         'wa3':      'WhatsApp Group 3',
-        'insta':    'Instagram Business App',
-        'fb':       'Facebook Ads Channel',
-        'templeUS': 'Temple Framework Poster (US Portal)',
-        'templeKL': 'Temple Poster (Kerala Region)',
-        'mall':     'Shopping Complex Portal Advertisement',
-        'google':   'Google Organic Search Engine',
-        'email':    'Direct Email Campaign Desk',
+        'insta':    'Instagram',
+        'fb':       'Facebook',
+        'templeUS': 'Temple poster (USA)',
+        'templeKL': 'Temple poster (Kerala)',
+        'mall':     'Shopping centre poster',
+        'google':   'Google search',
+        'email':    'Email',
       };
       var label = srcLabels[src] || src;
-      document.getElementById('srcBadgeText').textContent = '✓ Verified Referral Channel: ' + label;
+      document.getElementById('srcBadgeText').textContent = '✓ Welcome — you came to us from ' + label;
       document.getElementById('srcBadge').classList.add('show');
     }
 
@@ -261,6 +464,139 @@
     document.getElementById('checkin').addEventListener('change', function(){
       document.getElementById('checkout').min = this.value;
     });
+
+
+    /* ── Is the villa free for those dates? ───────────────────────────────────────
+       Asked as soon as both dates are in, not on submit. A guest who fills in this
+       whole form and only then learns the dates were never free has wasted the trip,
+       and the open dates either side are worth far more to them now - while they are
+       still choosing - than in a reply email tomorrow morning.
+
+       Every check is recorded against the window asked for, free or taken, so the
+       dates people keep asking for become next season's pricing and release plan.
+       That record is the point of asking the server rather than guessing here.
+    */
+    var API_BASE = 'https://dwarka.stayvibe360.com/api';
+    var availSeq = 0, availTimer = null;
+    var lastAvail = null;          // the answer on screen, so the request can carry it
+
+    function $id(id){ return document.getElementById(id); }
+    function dm(ymd){ return new Date(ymd + 'T00:00:00').toLocaleDateString('en-IN', { day:'numeric', month:'short' }); }
+    function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+    function nightsWord(n){ return n + ' night' + (n === 1 ? '' : 's'); }
+
+    // An anonymous id kept in this browser, so one person checking the same window five
+    // times counts as one person asking - not five. No personal details, and skipped
+    // entirely if storage is blocked.
+    function visitorId(){
+      try {
+        var v = localStorage.getItem('lvg_vid');
+        if (!v) {
+          v = (window.crypto && crypto.randomUUID ? crypto.randomUUID()
+               : String(Math.random()).slice(2) + Date.now()).replace(/-/g, '').slice(0, 24);
+          localStorage.setItem('lvg_vid', v);
+        }
+        return v;
+      } catch(e){ return ''; }
+    }
+
+    function availBanner(kind, html){
+      var b = $id('availBanner');
+      b.className = 'avail-banner show ' + kind;
+      b.innerHTML = html;
+    }
+    function clearAvail(){
+      $id('availBanner').className = 'avail-banner';
+      $id('altBox').className = 'alt-box';
+      lastAvail = null;
+    }
+
+    // Two date pickers make several changes on the way to one window, so the check waits
+    // a moment for the guest to finish rather than firing on each keystroke.
+    function scheduleAvailCheck(){
+      clearAvail();
+      if (availTimer) clearTimeout(availTimer);
+      var ci = $id('checkin').value, co = $id('checkout').value;
+      if (!ci || !co || co <= ci) { ++availSeq; return; }
+      availTimer = setTimeout(checkAvailability, 250);
+    }
+
+    function checkAvailability(){
+      var mine = ++availSeq;
+      var ci = $id('checkin').value, co = $id('checkout').value;
+      availBanner('wait', 'Checking those dates&hellip;');
+      fetch(API_BASE + '/getPublicAvailability', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ visitorId: visitorId(), checkIn: ci, checkOut: co })
+      })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if (mine !== availSeq) return;        // the dates moved on while we waited
+          if (!d || d.success === false || !d.data) { clearAvail(); return; }
+          lastAvail = d.data;
+          showAvailability(d.data);
+        })
+        // Quiet on failure. The guest can still send the request, and a check that never
+        // answered must never be shown as a villa that is taken.
+        .catch(function(){ if (mine === availSeq) clearAvail(); });
+    }
+
+    function showAvailability(a){
+      var span = dm(a.checkIn) + ' to ' + dm(a.checkOut);
+
+      if (a.available) {
+        availBanner('ok', '✅ <strong>Good news — those dates are free.</strong> ' +
+          esc(span) + ', ' + nightsWord(a.nights) +
+          '. Send your request below and we will confirm the price, usually the same day.');
+        return;
+      }
+
+      var taken = (a.takenNights || []).map(dm).join(', ');
+      availBanner('no', '😔 <strong>Sorry — we are not free for all of those nights.</strong>' +
+        (taken ? ' Already booked: ' + esc(taken) + '.' : ''));
+
+      var alts = [].concat(
+        a.alternatives && a.alternatives.before ? a.alternatives.before : [],
+        a.alternatives && a.alternatives.after  ? a.alternatives.after  : []);
+      var box = $id('altBox');
+
+      // Nothing open either side is a real answer. An empty "these are open" heading would
+      // read as a bug, so the invitation to name their own dates carries it instead.
+      if (!alts.length) {
+        box.innerHTML = '<div class="alt-title">We have nothing open close to those dates either.</div>' +
+          '<div class="alt-help">Send your request anyway and tell us how flexible you are — ' +
+          'we will come back with the nearest dates we can offer.</div>';
+        box.className = 'alt-box show';
+        return;
+      }
+
+      box.innerHTML =
+        '<div class="alt-title">These dates are open for the same ' + nightsWord(a.nights) + ':</div>' +
+        alts.map(function(x){
+          return '<button type="button" class="alt-chip" data-ci="' + x.checkIn +
+                 '" data-co="' + x.checkOut + '">' + dm(x.checkIn) + ' to ' + dm(x.checkOut) + '</button>';
+        }).join('') +
+        '<div class="alt-help">Tap one and we will put it straight into your request. ' +
+        'Or send the request as it stands and tell us how flexible you are.</div>';
+      box.className = 'alt-box show';
+
+      // Tapping a date ADOPTS it: it goes into the boxes and is checked again, so the guest
+      // finishes the request they came to send instead of starting over.
+      Array.prototype.forEach.call(box.querySelectorAll('.alt-chip'), function(btn){
+        btn.addEventListener('click', function(){
+          $id('checkin').value  = btn.dataset.ci;
+          $id('checkout').min   = btn.dataset.ci;
+          $id('checkout').value = btn.dataset.co;
+          scheduleAvailCheck();
+          $id('availBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+    }
+
+    $id('checkin').addEventListener('change', scheduleAvailCheck);
+    $id('checkout').addEventListener('change', scheduleAvailCheck);
 
     document.getElementById('bookForm').addEventListener('submit', function(e){
       e.preventDefault();
@@ -276,25 +612,37 @@
 
       if(!name || !email || !phone || !guests || !checkin || !checkout){
         status.className = 'form-status error';
-        status.textContent = 'Please populate all mandatory framework values.';
+        status.textContent = 'Please fill in all the required fields.';
         return;
       }
       if(checkout <= checkin){
         status.className = 'form-status error';
-        status.textContent = 'Calculated check-out boundary timeline cannot sit before arrival configuration window.';
+        status.textContent = 'Check-out has to be after check-in.';
         return;
       }
 
       btn.disabled = true;
-      btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Transmitting Securely...';
+      btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Sending…';
 
       var purpose  = document.getElementById('purpose').value;
       var requests = document.getElementById('requests').value.trim();
       var src_val  = document.getElementById('utmSource').value;
       var nights = Math.round((new Date(checkout) - new Date(checkin)) / 86400000);
 
+      // Whether the villa was free is the first thing worth knowing about a request,
+      // and the guest has already been told - so say which answer they sent it against.
+      // Only when it is the window actually in the boxes.
+      var availNote = '';
+      if (lastAvail && lastAvail.checkIn === checkin && lastAvail.checkOut === checkout) {
+        availNote = lastAvail.available
+          ? '✅ Dates were FREE when they asked'
+          : '⚠️ Dates are TAKEN — sent anyway' +
+            ((lastAvail.takenNights || []).length ? ' (booked: ' + lastAvail.takenNights.join(', ') + ')' : '');
+      }
+
       var waMsg = encodeURIComponent(
         '🏡 *New Booking Request — Dwarka Villa*\n\n' +
+        (availNote ? availNote + '\n\n' : '') +
         '👤 *Name:* ' + name + '\n' +
         '📧 *Email:* ' + email + '\n' +
         '📱 *WhatsApp:* ' + phone + '\n' +
@@ -307,22 +655,23 @@
         '\n_Sent from luxuryvillasofguruvayur.com/book.html_'
       );
 
-      var emailSubject = encodeURIComponent('Booking Allocation Request — ' + name + ' | ' + checkin + ' to ' + checkout);
+      var emailSubject = encodeURIComponent('Booking request — ' + name + ' | ' + checkin + ' to ' + checkout);
       var emailBody = encodeURIComponent(
-        'New Luxury Villa Booking Request Asset\n\n' +
+        'New booking request from the website\n\n' +
+        (availNote ? availNote + '\n\n' : '') +
         'Name: ' + name + '\n' +
         'Email: ' + email + '\n' +
-        'WhatsApp Contact: ' + phone + '\n' +
-        'Total Allocated Guests: ' + guests + '\n' +
-        'Target Arrival Date: ' + checkin + '\n' +
-        'Target Departure Date: ' + checkout + ' (' + nights + ' nights)\n' +
-        (purpose ? 'Stated Purpose of Visit: ' + purpose + '\n' : '') +
-        (requests ? 'Additional Guest Accommodations & Requests: ' + requests + '\n' : '') +
-        (src_val ? 'Referral Marketing Origin Code: ' + src_val + '\n' : '') +
-        '\nSent securely from luxuryvillasofguruvayur.com/book.html'
+        'WhatsApp: ' + phone + '\n' +
+        'Guests: ' + guests + '\n' +
+        'Check-in: ' + checkin + '\n' +
+        'Check-out: ' + checkout + ' (' + nights + ' night' + (nights !== 1 ? 's' : '') + ')\n' +
+        (purpose ? 'Purpose of visit: ' + purpose + '\n' : '') +
+        (requests ? 'Additional requests: ' + requests + '\n' : '') +
+        (src_val ? 'Source: ' + src_val + '\n' : '') +
+        '\nSent from luxuryvillasofguruvayur.com/book.html'
       );
 
-      window.open('https://wa.me/19728765101?text=' + waMsg, '_blank');
+      window.open('https://wa.me/918547141401?text=' + waMsg, '_blank');
 
       setTimeout(function(){
         window.location.href = 'mailto:kerala.luxuryvillas@gmail.com?subject=' + emailSubject + '&body=' + emailBody;
@@ -330,9 +679,9 @@
 
       setTimeout(function(){
         status.className = 'form-status success';
-        status.textContent = '✓ Communication pipelines initialized! Direct WhatsApp routing and secure mail servers have loaded. Concierge will follow up shortly.';
+        status.textContent = '✓ Almost there — WhatsApp and your email app have opened with your request filled in. Please press send in whichever one opened, and we will reply within a few hours.';
         btn.disabled = false;
-        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Request Transmitted!';
+        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Request ready — press send';
       }, 1200);
     });
   })();

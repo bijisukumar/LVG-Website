@@ -14,7 +14,6 @@
   window.__lvgPriceChat = true;
 
   var API_BASE = 'https://dwarka.stayvibe360.com/api';
-  var WA_NUMBER = '918547141401';
   var MAX_GUESTS = 16;
 
   var css = '' +
@@ -111,20 +110,15 @@
     b.addEventListener('click', onClick);
     return b;
   }
-  function waHref(est) {
-    var n = nightsOf(state.checkIn, state.checkOut);
+  // Hand what the guest already told us to the booking page.
+  function keepForBooking() {
     var c = savedContact();
-    var priced = est && est.quotable && est.approxTotal;
-    var msg = '🌐 *Web Enquiry: Request to book Dwarka Villa*\n\n' +
-      (c.name ? '🙋 Name: ' + c.name + '\n' : '') +
-      (c.phone ? '📞 Phone: ' + c.phone + '\n' : '') +
-      (c.email ? '✉️ Email: ' + c.email + '\n' : '') +
-      '📅 Check-in: ' + nice(state.checkIn) + '\n' +
-      '📅 Check-out: ' + nice(state.checkOut) + ' (' + plural(n, 'night') + ')\n' +
-      '👥 Guests: ' + state.guests + '\n' +
-      (priced ? '💰 Approx. ' + inr(est.approxPerNight) + ' / night · total ' + inr(est.approxTotal) + '\n' : '') +
-      '\nI would like to book these dates. Please confirm the final rate.';
-    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+    try {
+      sessionStorage.setItem('lvg_prefill', JSON.stringify({
+        name: c.name, phone: c.phone, email: c.email,
+        checkIn: state.checkIn, checkOut: state.checkOut, adults: state.guests
+      }));
+    } catch (e) {}
   }
 
   // ── Steps ──────────────────────────────────────────────────
@@ -209,7 +203,7 @@
       })
       .catch(function () {
         wait.remove();
-        say('Sorry, I couldn\'t reach our booking calendar just now. Message us on WhatsApp and we\'ll reply with the price within hours.');
+        say('Sorry, I couldn\'t reach our booking calendar just now. Send us a request and we\'ll reply with the price within hours.');
         endButtons(null);
       });
   }
@@ -324,9 +318,9 @@
     var wrap = el('div');
     var box = el('div', 'pc-chips');
     var wa = el('a', 'pc-chip solid', '📩 Send a request to book');
-    wa.href = waHref(est); wa.target = '_blank'; wa.rel = 'noopener';
+    wa.href = 'book.html';
     wa.style.textDecoration = 'none'; wa.style.display = 'inline-flex'; wa.style.alignItems = 'center';
-    wa.addEventListener('click', function () { track('price_chat_request_to_book'); });
+    wa.addEventListener('click', function () { keepForBooking(); track('price_chat_request_to_book'); });
     box.appendChild(wa);
     box.appendChild(chip('Change details', start));
     wrap.appendChild(box);

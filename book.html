@@ -275,7 +275,6 @@ img{max-width:100%}
 </head>
 <body>
 
-  <a class="float-wa" href="https://wa.me/918547141401?text=Hi" target="_blank" aria-label="WhatsApp Direct Message Line">💬</a>
 
   <!-- Navigation System -->
   <nav id="mainNav" class="solid" style="background:rgba(26,25,23,.96)!important;border-bottom:1px solid rgba(255,255,255,.08)!important" role="navigation" aria-label="Primary Navigation">
@@ -430,10 +429,8 @@ img{max-width:100%}
         </button>
 
         <div class="wa-alt">
-          <span>Or message us directly on</span>
-          <a href="https://wa.me/918547141401?text=Hi%2C%20I%27d%20like%20to%20book%20Dwarka%20Villa%20Guruvayur" target="_blank">
-            💬 WhatsApp +91 85471 41401
-          </a>
+          <span>Want a price first?</span>
+          <a href="estimate.html">📊 Check availability and tariff</a>
         </div>
 
         <div class="form-status" id="formStatus"></div>
@@ -495,6 +492,15 @@ img{max-width:100%}
     }
 
     var today = new Date().toISOString().split('T')[0];
+    // Filled by the price chat so the guest does not type the same things twice.
+    setTimeout(function(){
+      var p;
+      try { p = JSON.parse(sessionStorage.getItem('lvg_prefill') || 'null'); sessionStorage.removeItem('lvg_prefill'); } catch (e) {}
+      if (!p) return;
+      var map = { guestName: p.name, whatsapp: p.phone, guestEmail: p.email, adults: p.adults, checkin: p.checkIn, checkout: p.checkOut };
+      Object.keys(map).forEach(function(id){ if (map[id]) document.getElementById(id).value = map[id]; });
+      document.getElementById('checkout').dispatchEvent(new Event('change'));
+    }, 0);
     document.getElementById('checkin').min  = today;
     document.getElementById('checkout').min = today;
     document.getElementById('checkin').addEventListener('change', function(){
@@ -675,26 +681,27 @@ img{max-width:100%}
     //
     // This page used to open WhatsApp and the guest's own mail app and call that sent. It
     // was not sent: the guest still had to press send in whichever window opened, and every
-    // one who closed the tab instead was a request nobody ever saw. WhatsApp is now the
+    // one who closed the tab instead was a request nobody ever saw. Email is now the
     // fallback for when the post fails — so a request is still never lost — and not the
     // mechanism.
     var submitBtnHtml = $id('submitBtn').innerHTML;
 
     // The same request, prefilled, for the guest to send by hand if the post fails.
-    function waHandoff(f){
-      return 'https://wa.me/918547141401?text=' + encodeURIComponent(
-        '🏡 *New Booking Request — Dwarka Villa*\n\n' +
-        '👤 *Name:* ' + f.name + '\n' +
-        '📧 *Email:* ' + f.email + '\n' +
-        '📱 *WhatsApp:* ' + f.phone + '\n' +
-        '👨‍👩‍👧 *Guests:* ' + f.adults + ' adults' +
+    function mailHandoff(f){
+      return 'mailto:kerala.luxuryvillas@gmail.com?subject=' + encodeURIComponent('Booking request — Dwarka Villa') +
+        '&body=' + encodeURIComponent(
+        '🏡 New Booking Request — Dwarka Villa\n\n' +
+        '👤 Name: ' + f.name + '\n' +
+        '📧 Email: ' + f.email + '\n' +
+        '📱 WhatsApp: ' + f.phone + '\n' +
+        '👨‍👩‍👧 Guests: ' + f.adults + ' adults' +
           (f.children ? ', ' + f.children + ' children' : '') + '\n' +
-        '📅 *Check-in:* ' + f.checkin + '\n' +
-        '📅 *Check-out:* ' + f.checkout + ' (' + nightsWord(f.nights) + ')\n' +
-        (f.purpose  ? '🙏 *Purpose:* ' + f.purpose + '\n' : '') +
-        (f.requests ? '💬 *Requests:* ' + f.requests + '\n' : '') +
-        (f.src      ? '📣 *Source:* ' + f.src + '\n' : '') +
-        '\n_Sent from luxuryvillasofguruvayur.com/book_'
+        '📅 Check-in: ' + f.checkin + '\n' +
+        '📅 Check-out: ' + f.checkout + ' (' + nightsWord(f.nights) + ')\n' +
+        (f.purpose  ? '🙏 Purpose: ' + f.purpose + '\n' : '') +
+        (f.requests ? '💬 Requests: ' + f.requests + '\n' : '') +
+        (f.src      ? '📣 Source: ' + f.src + '\n' : '') +
+        '\nSent from luxuryvillasofguruvayur.com/book'
       );
     }
 
@@ -780,8 +787,8 @@ img{max-width:100%}
           // Never a dead end. The same request, prefilled, one tap away.
           status.className = 'form-status error';
           status.innerHTML = esc(err.message || 'We could not send your request just now.') +
-            ' Please <a href="' + waHandoff(f) + '" target="_blank" rel="noopener" ' +
-            'style="color:inherit;text-decoration:underline"><strong>send it to us on WhatsApp</strong></a>' +
+            ' Please <a href="' + mailHandoff(f) + '" ' +
+            'style="color:inherit;text-decoration:underline"><strong>email it to us</strong></a>' +
             ' — it opens with everything already filled in.';
           btn.disabled = false;
           btn.innerHTML = submitBtnHtml;

@@ -304,11 +304,11 @@
         '<span class="pc-total">Total <b>' + inr(est.approxTotal) + '</b> for ' + plural(est.nights, 'night') + ' · ' + plural(est.billableGuests, 'guest') + '</span>' +
         (extra.length ? '<span class="pc-small">' + extra.join(' ') + '</span>' : ''));
       say(sent
-        ? 'This is the direct-booking price. We have your details and will confirm your final rate shortly. Ready to go ahead? Tap <b>Send a request to book</b>.'
+        ? 'This is the direct-booking price, and it is on its way to your inbox now — the email has a button that opens a WhatsApp message to us with your dates and this price already in it. The nights are not held until a booking is confirmed, so the sooner you reply the better.'
         : 'This is the direct-booking price. Ready to go ahead? Tap <b>Send a request to book</b> and we\'ll confirm your final rate.');
     } else {
       say(sent
-        ? 'Thank you, ' + first + '. We have your request and will come back with your personal quote shortly.'
+        ? 'Thank you, ' + first + '. Your party is larger than we can price online, so we are quoting it personally — check your email, it explains what happens next and has a button that messages us on WhatsApp.'
         : 'Thank you, ' + first + '. Tap <b>Send a request to book</b> and we\'ll come straight back with your personal quote.');
     }
     endButtons(est);

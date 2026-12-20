@@ -770,14 +770,18 @@ img{max-width:100%}
           var span = (r.checkIn && r.checkOut) ? dm(r.checkIn) + ' to ' + dm(r.checkOut)
                                                : dm(f.checkin) + ' to ' + dm(f.checkout);
           status.className = 'form-status success';
+          // The guest's price is already on its way to them (the Worker sends it the moment the enquiry is
+          // saved), so this does not say "we will come back to you" any more — it points them at their inbox
+          // and at the WhatsApp button inside that email, which is now the fastest way to hold the dates.
           status.innerHTML =
             '<strong>Thank you, ' + esc(f.name.split(' ')[0]) + ' — ' +
               (r.repeat ? 'we already have this request.' : 'your request is with us.') + '</strong><br>' +
-            'It is for <strong>' + esc(span) + '</strong>, and we have emailed a copy to ' +
-              esc(f.email) + '. ' +
+            'It is for <strong>' + esc(span) + '</strong>. ' +
             (r.available === false
-              ? 'Some of those nights are already booked, so we will come back to you with the closest dates we can offer.'
-              : 'We will confirm your price, usually the same day.') +
+              ? 'Some of those nights are already booked. <strong>Check your email</strong> — we are sending you the closest dates we can offer right now, with a button that messages us on WhatsApp.'
+              : '<strong>Check your email in the next minute</strong> — your price is on its way to ' + esc(f.email) +
+                ', with a button that opens a WhatsApp message to us with your dates and that price already in it.<br>' +
+                'The nights are not held until a booking is confirmed, so the sooner you reply the better.') +
             (r.reference && r.reference !== 'RECEIVED'
               ? '<br><span style="opacity:.75">Your reference: ' + esc(r.reference) + '</span>' : '');
           btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Request sent';

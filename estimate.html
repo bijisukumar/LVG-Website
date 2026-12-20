@@ -1114,9 +1114,17 @@ async function submitRequest(ev) {
     // in the boxes: a guest whose dates were taken is quoted the open stretch they picked.
     const forDates = (r && r.checkIn && r.checkOut) ? dm(r.checkIn) + ' → ' + dm(r.checkOut)
       : dm($('checkin').value) + ' → ' + dm($('checkout').value);
+    // With an email address the guest's price is ALREADY on its way (the Worker sends it as the enquiry is
+    // saved), so point them at their inbox instead of telling them to wait. The email address is optional on
+    // this form, so the other half of this says what is true for a guest who left only a number.
+    const gaveEmail = !!$('reqEmail').value.trim();
     $('reqDoneText').innerHTML = 'Thank you, ' + esc(name) + '. We have your request for ' + esc(forDates) +
       (altPicks.length > 1 ? ' and the other dates you picked.' : '.') +
-      ' We will send your final quote on WhatsApp or by email shortly.' +
+      (gaveEmail
+        ? ' <strong>Check your email in the next minute</strong> — your price is on its way, with a button that' +
+          ' opens a WhatsApp message to us with your dates and that price already in it.<br>' +
+          'The nights are not held until a booking is confirmed, so the sooner you reply the better.'
+        : ' We will send your quote on WhatsApp shortly.') +
       (r && r.reference && r.reference !== 'RECEIVED' ? '<br><span style="opacity:.7">Reference: ' + esc(r.reference) + '</span>' : '');
     $('reqDone').style.display = 'block';
     $('reqDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
